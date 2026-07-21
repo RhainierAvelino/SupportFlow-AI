@@ -187,19 +187,6 @@ Recommended tests:
 - Tickets are marked resolved only after Gmail confirms a successful response or a manual completion is validated.
 - Failed Slack notifications and Gmail sends are recorded instead of silently ending the workflow.
 
-## Scalability note
-
-This portfolio version intentionally retrieves **one unread email per polling cycle**. That choice keeps one customer ticket inside each long-running execution and avoids cross-ticket data mixing in the current monolithic workflow.
-
-A production-scale version would separate the system into:
-
-```text
-Email Intake Dispatcher
-    → Retrieve a controlled batch of emails
-    → Start one independent Ticket Processor execution per email
-```
-
-That architecture preserves one customer per execution while allowing controlled concurrency.
 
 ## Current limitations
 
